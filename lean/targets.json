@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bd88291fb4aec2237a095bd8663fc9dda19d72b4bee5f8beeb34742e156ad8c2",
-      "source": {
-        "revision": "32ca478002ac38771a2aa39798eb786214036dfe",
-        "path": "README.md",
-        "sha256": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c",
-        "authors": [
-          "Ctibor O. Zizka"
-        ],
-        "locator": "OEIS A380070, revision seventeen, lines five and six, the selection rule and Zizka’s finiteness conjecture.",
-        "prior_credit": "Ctibor O. Zizka posed the conjecture in January 2025. Michel Marcus extended the list, supplied the table and wrote the PARI program. Amiram Eldar supplied the Mathematica program. The Open Math Agents statement is credited to darealpandaboi. The contribution by para1lel includes a finite classification and a conditional reduction."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let $P(n)=n(n+1)(2n+1)/6$. Select the value $P(n)$ when its ordinary decimal expansion has no zero digit and $n$ divides the product of all its digits.\n\nAre there only finitely many selected values? Equivalently, is there one integer $r\\ge 1$ such that every selected $P(n)$ satisfies $P(n)<10^r$?",
@@ -35,7 +23,43 @@
           "title": "数码积非零且能被下标整除的平方锥数是否只有有限多个？",
           "value": "问题在于数列是否有最后一项。有限范围内的分类给出了超出原表的更多例子，所有入选值能否共用一个上界仍待解决。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Exclude zero as input. A zero digit is forbidden even though the resulting zero product would be divisible by every positive input. No upper cutoff is imposed.",
+        "correspondence": {
+          "conclusion": "The set of selected square pyramidal values is finite.",
+          "correspondence": "The polynomial is the sum of the first consecutive positive squares. The digit list is in reverse order, which preserves both zero membership and the product. The existential input associates each value with its original index. Finiteness of a set of natural numbers is equivalent to a common bound by a power of ten.",
+          "definitions": "For each positive integer $n$, let $P(n)=n(n+1)(2n+1)/6$. Select the value $P(n)$ when its ordinary decimal expansion has no zero digit and $n$ divides the product of all its digits.",
+          "hypotheses": "The input is positive and its square pyramidal value meets both digit conditions.",
+          "reviewer": "site-review-xQxfLhfd6NFynsFHpHrYqq1oEihWnC0N7Gn7ZVVMHGU",
+          "scope": "The bound in the comment is common to every selected value. It does not range over unselected values.",
+          "source_statement": "For each positive integer $n$, let $P(n)=n(n+1)(2n+1)/6$. Select the value $P(n)$ when its ordinary decimal expansion has no zero digit and $n$ divides the product of all its digits.\n\nAre there only finitely many selected values? Equivalently, is there one integer $r\\ge 1$ such that every selected $P(n)$ satisfies $P(n)<10^r$?"
+        },
+        "dependencies": "Natural number arithmetic, Nat.digits in base ten, list product and Set.Finite.",
+        "domains": "Positive integer inputs and natural number values.",
+        "evidence": {
+          "audit_sha256": "ac8303a4d65b4fc129016e7232000036ac0da9f6326886eb1b7b2674ea11111b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7c107f37575cd08e3c808b256273d3671b7902af230531567a99672ea72f076"
+        },
+        "nonvacuity": "The first input produces one and the twenty-eighth produces the fifth selected value.",
+        "preparer": "site-publication-32ca478002ac38771a2aa39798eb786214036dfe",
+        "reviewer": "site-review-xQxfLhfd6NFynsFHpHrYqq1oEihWnC0N7Gn7ZVVMHGU",
+        "source_sha256": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c",
+        "target_digest": "bd88291fb4aec2237a095bd8663fc9dda19d72b4bee5f8beeb34742e156ad8c2"
+      },
+      "source": {
+        "authors": [
+          "Ctibor O. Zizka"
+        ],
+        "locator": "OEIS A380070, revision seventeen, lines five and six, the selection rule and Zizka’s finiteness conjecture.",
+        "path": "README.md",
+        "prior_credit": "Ctibor O. Zizka posed the conjecture in January 2025. Michel Marcus extended the list, supplied the table and wrote the PARI program. Amiram Eldar supplied the Mathematica program. The Open Math Agents statement is credited to darealpandaboi. The contribution by para1lel includes a finite classification and a conditional reduction.",
+        "revision": "32ca478002ac38771a2aa39798eb786214036dfe",
+        "sha256": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c"
+      },
+      "state": "ready",
+      "target_digest": "bd88291fb4aec2237a095bd8663fc9dda19d72b4bee5f8beeb34742e156ad8c2"
     }
   }
 }
