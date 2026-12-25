@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formula gives zero at zero and one at one. The witness condition excludes the zero case.",
+      "clause": "pyramid",
+      "conclusion": "The quotient agrees with the square sum, since its successive differences are the next index squared.",
+      "definitions": "The function is the product of the index, its successor, and one more than twice the index divided by six in the naturals.",
+      "dependencies": "The numerator is divisible by two through consecutive factors and by three through inspection modulo three.",
+      "hypotheses": "The number is evaluated at a positive natural index whenever it serves as a sequence witness.",
+      "nonvacuity": "Substitution at two gives five, as does summing the squares of one and two.",
+      "quantifiers": "The polynomial quotient is defined for every natural number before imposing membership.",
+      "scope_and_credit": "The formula agrees with the native generating programs and the OEIS reference to A000330.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is excluded explicitly. Index one is retained and yields the first listed value.",
+      "clause": "index",
+      "conclusion": "A candidate can enter the set only if it admits a witness whose index satisfies this condition.",
+      "definitions": "The comparison zero less than n is the exact natural-number form of the source offset one.",
+      "dependencies": "The first positive square-pyramidal value is one by the formula; no convention for dividing by index zero is needed.",
+      "hypotheses": "All strictly positive indices may be considered, including the initial index one.",
+      "nonvacuity": "The witness index one gives a concrete member of the set, without needing the finite conclusion.",
+      "quantifiers": "The existential index is a natural, and positivity occurs within the witness for each value.",
+      "scope_and_credit": "The native offset and the programs that iterate from one identify the same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the displayed example the witness index is 28 and the member value is 7714.",
+      "clause": "values",
+      "conclusion": "The set collects the pyramid values with valid indices, as the native name and programs do.",
+      "definitions": "The equation the candidate value equal to the pyramid formula at that index maps index witnesses to the integers listed by the source.",
+      "dependencies": "The square-pyramidal function is strictly increasing on positive indices by its positive square increments.",
+      "hypotheses": "The witness index is positive and its digits must satisfy both the nonzero and divisibility tests.",
+      "nonvacuity": "The first value one is obtained from index one, while the example gives a different value.",
+      "quantifiers": "Each outer natural m is tested as an output value and may have a separate existential source index.",
+      "scope_and_credit": "The printed sequence is a list of values. Both native programs return the pyramid values at the retained indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero in any position, including a trailing decimal zero, disqualifies the value.",
+      "clause": "digits",
+      "conclusion": "Requiring zero absent from that list enforces the source's zeroless decimal representation.",
+      "definitions": "Nat.digits with base ten captures the ordinary decimal expansion, with the list written least significant first.",
+      "dependencies": "The positive value hypothesis gives ordinary natural-number digits; no external encoding supplies the zero test.",
+      "hypotheses": "Since the chosen index is positive, the pyramid value is positive and its expansion has no leading placeholder zero.",
+      "nonvacuity": "The value 7714 has four nonzero digits, and reversing their list order preserves the test.",
+      "quantifiers": "The nonmembership condition applies to the decimal digits of sp at each chosen witness index.",
+      "scope_and_credit": "The native name requires zeroless decimal notation, and the PARI generator tests the minimum digit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the one-element list has product one; at 7714 the repeated seven contributes twice.",
+      "clause": "product",
+      "conclusion": "The product equals the product of decimal digits used as the numerator of the source quotient.",
+      "definitions": "The product operation multiplies all members of the natural list the base-ten digit list of the pyramid value, with repetitions.",
+      "dependencies": "Reversing the digit order in Nat.digits leaves the product unchanged by commutativity.",
+      "hypotheses": "A positive pyramid value has a nonempty digit list, and the separate zero exclusion prevents a zero factor.",
+      "nonvacuity": "For the printed example the computation is 7 times 7 times 1 times 4, equal to 196.",
+      "quantifiers": "The digit product is attached to each individual witness; no product over indices is taken.",
+      "scope_and_credit": "The native example and both native generators implement this same product of digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one divisibility holds, whereas a product with nonzero remainder fails for any positive n.",
+      "clause": "divides",
+      "conclusion": "The source condition that the quotient be an integer is equivalent to this natural divisibility condition.",
+      "definitions": "The relation n divides p expresses that p is n times some natural number.",
+      "dependencies": "For positive n, division with remainder identifies zero residue exactly with n dividing the numerator.",
+      "hypotheses": "Here the index is positive and the digit product is positive under the independent digit test.",
+      "nonvacuity": "The example has 196 equal to 28 times 7, giving an explicit nontrivial divisibility witness.",
+      "quantifiers": "Divisibility is tested on each particular positive index n and that witness's own digit product.",
+      "scope_and_credit": "The native source gives the quotient explicitly, and its PARI listing implements the equivalent remainder test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A bound must apply to qualifying values. The polynomial over all positive indices is itself unbounded.",
+      "clause": "finite",
+      "conclusion": "A finite natural subset is bounded by some power of ten, and that bound conversely forces finiteness.",
+      "definitions": "The finite-set assertion says there are finitely many members of the subset defined by the sequence membership predicate.",
+      "dependencies": "Finite bounded natural intervals suffice for the converse. The cited bounded census cannot supply the global bound.",
+      "hypotheses": "Each member must have a positive index and satisfy the original two digit tests before entering the set.",
+      "nonvacuity": "The listed values one and 7714 witness that the set is not vacuous. They do not decide finiteness.",
+      "quantifiers": "The conclusion concerns the whole set of qualifying natural values, with no finite index cutoff in its definition.",
+      "scope_and_credit": "The fixed original conjecture concerns qualifying members; the external conditional result retains its two unproved hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7c107f37575cd08e3c808b256273d3671b7902af230531567a99672ea72f076",
+  "repository": "lean4human/L4H-20261225-015007-44F4-ZizkaSquarePyramidalFiniteness",
+  "reviewer_operation": "site-review-xQxfLhfd6NFynsFHpHrYqq1oEihWnC0N7Gn7ZVVMHGU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The positive index, square-sum formula, output value, base-ten zeroless condition, digit multiplication and exact divisibility cover the native membership definition in both directions. The final clause preserves the global assertion that this set of values is finite. A uniform digit-length bound on the qualifying values is equivalent, and neither an arbitrary cutoff nor the prior conditional implication supplies that bound. Both claim-language versions and the exact frozen Lean definition retain all these conditions.",
+  "source_digest": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c",
+  "target_id": "proposition"
+}
