@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Square pyramidal numbers sp(n)",
+      "id": "pyramid",
+      "lean_fragment": "n * (n + 1) * (2 * n + 1) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "/ n is an integer",
+      "id": "index",
+      "lean_fragment": "∃ n : ℕ, 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sp(n)",
+      "id": "values",
+      "lean_fragment": "m = square_pyramidal n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "zeroless decimal representation",
+      "id": "digits",
+      "lean_fragment": "0 ∉ Nat.digits 10 (square_pyramidal n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "product of decimal digits of sp(n)",
+      "id": "product",
+      "lean_fragment": "(Nat.digits 10 (square_pyramidal n)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(product of decimal digits of sp(n)) / n is an integer",
+      "id": "divides",
+      "lean_fragment": "n ∣ (Nat.digits 10 (square_pyramidal n)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sequence has only finitely many members",
+      "id": "finite",
+      "lean_fragment": "{m : ℕ | square_pyramidal_member m}.Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-32ca478002ac38771a2aa39798eb786214036dfe",
+  "reading": {
+    "en": {
+      "contribution": "This asks whether the list ends. The finite census identifies many more examples beyond the published table and leaves the question of a common bound open.",
+      "credit": "Ctibor O. Zizka posed the conjecture in January 2025. Michel Marcus extended the list, supplied the table and wrote the PARI program. Amiram Eldar supplied the Mathematica program. The Open Math Agents statement is credited to darealpandaboi. The contribution by para1lel includes a finite classification and a conditional reduction.",
+      "motivation": "The index must divide a product of nonzero decimal digits. How often can a square pyramidal number satisfy that restriction on its own index?",
+      "statement": "For each positive integer $n$, let $P(n)=n(n+1)(2n+1)/6$. Select the value $P(n)$ when its ordinary decimal expansion has no zero digit and $n$ divides the product of all its digits.\n\nAre there only finitely many selected values? Equivalently, is there one integer $r\\ge 1$ such that every selected $P(n)$ satisfies $P(n)<10^r$?",
+      "title": "Finiteness of square pyramidal numbers with a nonzero digit product divisible by their index"
+    },
+    "zh": {
+      "contribution": "问题在于数列是否有最后一项。有限范围内的分类给出了超出原表的更多例子，所有入选值能否共用一个上界仍待解决。",
+      "credit": "Ctibor O. Zizka 于 2025 年 1 月提出猜想。Michel Marcus 扩充了数列，提供附表和 PARI 程序。Amiram Eldar 提供 Mathematica 程序。Open Math Agents 的命题声明署名为 darealpandaboi。para1lel 给出有限范围内的分类和带有条件的归约。",
+      "motivation": "一个平方锥数的数码都要非零，数码积还须被它的下标整除。这两个要求能否同时满足无穷多次？",
+      "statement": "对每个正整数 $n$，令 $P(n)=n(n+1)(2n+1)/6$。若 $P(n)$ 的通常十进制表示不含数字 $0$，且 $n$ 整除它的所有数码之积，就选取这个平方锥数 $P(n)$。\n\n入选的平方锥数是否只有有限多个？等价地，是否存在同一个整数 $r\\ge 1$，使每个入选值都满足 $P(n)<10^r$？",
+      "title": "数码积非零且能被下标整除的平方锥数是否只有有限多个？"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-015007-44F4-ZizkaSquarePyramidalFiniteness",
+  "review_scope": {
+    "boundary_cases": "Exclude zero as input. A zero digit is forbidden even though the resulting zero product would be divisible by every positive input. No upper cutoff is imposed.",
+    "correspondence": {
+      "conclusion": "The set of selected square pyramidal values is finite.",
+      "correspondence": "The polynomial is the sum of the first consecutive positive squares. The digit list is in reverse order, which preserves both zero membership and the product. The existential input associates each value with its original index. Finiteness of a set of natural numbers is equivalent to a common bound by a power of ten.",
+      "definitions": "For each positive integer $n$, let $P(n)=n(n+1)(2n+1)/6$. Select the value $P(n)$ when its ordinary decimal expansion has no zero digit and $n$ divides the product of all its digits.",
+      "hypotheses": "The input is positive and its square pyramidal value meets both digit conditions.",
+      "reviewer": "site-review-xQxfLhfd6NFynsFHpHrYqq1oEihWnC0N7Gn7ZVVMHGU",
+      "scope": "The bound in the comment is common to every selected value. It does not range over unselected values.",
+      "source_statement": "For each positive integer $n$, let $P(n)=n(n+1)(2n+1)/6$. Select the value $P(n)$ when its ordinary decimal expansion has no zero digit and $n$ divides the product of all its digits.\n\nAre there only finitely many selected values? Equivalently, is there one integer $r\\ge 1$ such that every selected $P(n)$ satisfies $P(n)<10^r$?"
+    },
+    "dependencies": "Natural number arithmetic, Nat.digits in base ten, list product and Set.Finite.",
+    "domains": "Positive integer inputs and natural number values.",
+    "nonvacuity": "The first input produces one and the twenty-eighth produces the fifth selected value.",
+    "preparer": "site-publication-32ca478002ac38771a2aa39798eb786214036dfe",
+    "reviewer": "site-review-xQxfLhfd6NFynsFHpHrYqq1oEihWnC0N7Gn7ZVVMHGU",
+    "source_sha256": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c",
+    "target_digest": "bd88291fb4aec2237a095bd8663fc9dda19d72b4bee5f8beeb34742e156ad8c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ctibor O. Zizka"
+    ],
+    "locator": "OEIS A380070, revision seventeen, lines five and six, the selection rule and Zizka’s finiteness conjecture.",
+    "path": "README.md",
+    "prior_credit": "Ctibor O. Zizka posed the conjecture in January 2025. Michel Marcus extended the list, supplied the table and wrote the PARI program. Amiram Eldar supplied the Mathematica program. The Open Math Agents statement is credited to darealpandaboi. The contribution by para1lel includes a finite classification and a conditional reduction.",
+    "revision": "32ca478002ac38771a2aa39798eb786214036dfe",
+    "sha256": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c"
+  },
+  "source_digest": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c",
+  "sources": {
+    "README.md": {
+      "sha256": "0aa6356c9dbb328002baf5a9abe136435cf537921fcf670a6c922f201d821d4c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Set.Finite.Basic\nimport Mathlib.Algebra.BigOperators.Group.List.Defs\n\ndef square_pyramidal (n : ℕ) : ℕ := n * (n + 1) * (2 * n + 1) / 6\n\ndef square_pyramidal_member (m : ℕ) : Prop :=\n  ∃ n : ℕ, 0 < n ∧ m = square_pyramidal n ∧\n    0 ∉ Nat.digits 10 (square_pyramidal n) ∧\n    n ∣ (Nat.digits 10 (square_pyramidal n)).prod\n\ndef wishpool_target_prop : Prop :=\n  {m : ℕ | square_pyramidal_member m}.Finite\n",
+    "state": "preparing",
+    "target_digest": "bd88291fb4aec2237a095bd8663fc9dda19d72b4bee5f8beeb34742e156ad8c2"
+  },
+  "target_id": "proposition"
+}
